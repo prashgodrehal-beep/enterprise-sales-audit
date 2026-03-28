@@ -10,7 +10,8 @@ import {
   ChevronRight,
   Calculator,
   ArrowRight,
-  Info
+  ExternalLink,
+  Globe
 } from 'lucide-react';
 
 const App = () => {
@@ -22,6 +23,9 @@ const App = () => {
 
   const [dealValue, setDealValue] = useState(1000000); // 10L default
   const [cycleMonths, setCycleMonths] = useState(6);
+
+  const CALENDLY_LINK = "https://calendly.com/prashanthg/meeting";
+  const SECONDARY_CTA_LINK = "https://www.growthaspire.com/ai-first-business-2";
 
   const phases = [
     {
@@ -88,7 +92,6 @@ const App = () => {
   }, [totalScore]);
 
   const potentialRevenue = useMemo(() => {
-    // Math: Reclaimed cash flow based on 15% velocity improvement
     return Math.round(dealValue * 0.15);
   }, [dealValue]);
 
@@ -114,19 +117,19 @@ const App = () => {
               <ShieldAlert className="text-white w-6 h-6" />
             </div>
             <div>
-              <h1 className="font-bold text-xl tracking-tight">Enterprise Sales AI Audit</h1>
+              <h1 className="font-bold text-xl tracking-tight text-slate-800">Enterprise Sales AI Audit</h1>
               <p className="text-xs text-slate-500 font-medium uppercase tracking-wider">Growth Aspire Velocity Tool</p>
             </div>
           </div>
 
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <p className="text-xs font-semibold text-slate-500 uppercase">Your Velocity Score</p>
+              <p className="text-xs font-semibold text-slate-400 uppercase">Velocity Score</p>
               <p className={`text-2xl font-black ${scoreResult ? scoreResult.progress.replace('bg-', 'text-') : 'text-slate-300'}`}>
                 {totalScore}<span className="text-sm font-normal text-slate-400">/50</span>
               </p>
             </div>
-            <div className="w-32 h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+            <div className="w-24 md:w-32 h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
               <div
                 className={`h-full transition-all duration-500 ease-out ${scoreResult ? scoreResult.progress : 'bg-slate-300'}`}
                 style={{ width: `${(totalScore / 50) * 100}%` }}
@@ -139,7 +142,7 @@ const App = () => {
       <main className="max-w-5xl mx-auto px-4 py-8">
         {/* Intro */}
         <section className="mb-12 text-center md:text-left">
-          <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-slate-800">
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-4 text-slate-800 leading-tight">
             Identify the <span className="text-blue-600">"Manual Tax"</span> draining your revenue.
           </h2>
           <p className="text-lg text-slate-600 max-w-3xl leading-relaxed">
@@ -189,6 +192,23 @@ const App = () => {
                 </div>
               </div>
             ))}
+
+            {/* Final Footer Section */}
+            <div className="pt-8 border-t border-slate-200 flex flex-col items-center md:items-start gap-4">
+              <h4 className="font-bold text-slate-800 text-lg italic tracking-tight">Ready to unstick your pipeline?</h4>
+              <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+                <a
+                  href={SECONDARY_CTA_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-slate-600 hover:text-blue-600 font-semibold text-sm transition-colors bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm"
+                >
+                  <Globe className="w-4 h-4" />
+                  Learn more about GrowthAspire offerings
+                  <ExternalLink className="w-3 h-3 opacity-50" />
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Side Panels */}
@@ -261,11 +281,16 @@ const App = () => {
               <div className="relative z-10">
                 <h3 className="font-bold text-lg mb-2">Unstick your pipeline.</h3>
                 <p className="text-blue-100 text-sm mb-6 leading-relaxed">
-                  Take your 3 most "Stalled" deals and show you exactly how an AI Deal Coach would have moved them forward.
+                  Take your 3 most "Stalled" deals and show you exactly how an AI Deal Coach would move them forward.
                 </p>
-                <button className="w-full bg-white text-blue-600 font-bold py-3 rounded-xl flex items-center justify-center gap-2 group-hover:bg-blue-50 transition-colors shadow-lg shadow-black/20">
+                <a
+                  href={CALENDLY_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-white text-blue-600 font-bold py-3 rounded-xl flex items-center justify-center gap-2 group-hover:bg-blue-50 transition-all shadow-lg shadow-black/20"
+                >
                   Schedule Diagnostic <ArrowRight className="w-4 h-4" />
-                </button>
+                </a>
                 <p className="text-center mt-4 text-[10px] font-medium text-blue-200/60 uppercase tracking-widest">
                   15-Minute Sales Velocity Diagnostic
                 </p>
@@ -279,14 +304,19 @@ const App = () => {
       {/* Sticky Bottom Footer for Mobile */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-4 md:hidden shadow-2xl flex justify-between items-center z-40">
         <div>
-          <p className="text-[10px] font-bold text-slate-400 uppercase">Current Score</p>
+          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Current Score</p>
           <p className={`text-xl font-black ${scoreResult ? scoreResult.progress.replace('bg-', 'text-') : 'text-slate-300'}`}>
             {totalScore} <span className="text-xs font-normal">/ 50</span>
           </p>
         </div>
-        <button className="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold text-sm flex items-center gap-2">
+        <a
+          href={CALENDLY_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold text-sm flex items-center gap-2 shadow-lg shadow-blue-200"
+        >
           Diagnostic <ChevronRight className="w-4 h-4" />
-        </button>
+        </a>
       </div>
     </div>
   );
